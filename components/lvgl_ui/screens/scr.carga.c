@@ -1,9 +1,14 @@
-#include "scr_main.h"
+#include "scr_carga.h"
 #include "screens.h"
 #include "ui.h"             /* access Squareline widget objects (e.g. ui_lblTitle) */
 #include "esp_log.h"
+#include "scr_carga.h"
 
-static const char *TAG = "scr_main";
+static const screen_config_t screen_configs[SCREEN_MAX] = {
+    [SCREEN_CARGA]    = SCREEN_REGISTER("Carga",    ui_scrCarga,    carga),
+    [SCREEN_CASA]     = SCREEN_REGISTER("Casa",     ui_scrCasa,     casa),
+};
+static const char *TAG = "scr_carga";
 
 /* ------------------------------------------------------------------ */
 /* Persistent event callbacks — registered in prepare(), survive screen
@@ -20,7 +25,7 @@ static void on_btn_pressed(lv_event_t *e)
 
 /* ------------------------------------------------------------------ */
 
-void scr_main_prepare(void)
+void scr_carga_prepare(void)
 {
     /* Register callbacks on widgets that must stay active across screens.
      * Example:
@@ -29,7 +34,7 @@ void scr_main_prepare(void)
     ESP_LOGD(TAG, "prepare");
 }
 
-void scr_main_init(void)
+void scr_carga_init(void)
 {
     /* Called every time the main screen becomes active.
      * Refresh dynamic content, restart animations, etc.
@@ -39,7 +44,7 @@ void scr_main_init(void)
     ESP_LOGD(TAG, "init");
 }
 
-void scr_main_uninit(void)
+void scr_carga_uninit(void)
 {
     /* Called when leaving the main screen.
      * Stop any screen-local timers or animations here.
@@ -47,7 +52,7 @@ void scr_main_uninit(void)
     ESP_LOGD(TAG, "uninit");
 }
 
-void scr_main_step(void)
+void scr_carga_step(void)
 {
     /* Called every ~20 ms while the main screen is active.
      * Poll sensors, update progress bars, handle encoder deltas, etc.

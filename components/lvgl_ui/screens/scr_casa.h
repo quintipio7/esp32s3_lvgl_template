@@ -1,5 +1,5 @@
-#ifndef __SCR_MAIN_H__
-#define __SCR_MAIN_H__
+#ifndef __SCR_CASA_H__
+#define __SCR_CASA_H__
 
 /**
  * Main screen controller.
@@ -15,9 +15,12 @@
  *
  * All four are optional (registered as NULL in screens.c skips the call).
  */
-void scr_main_prepare(void);
-void scr_main_init(void);
-void scr_main_uninit(void);
-void scr_main_step(void);
+
+
+
+void scr_casa_prepare(void);
+void scr_casa_init(void);
+void scr_casa_uninit(void);
+void scr_casa_step(void);
 
 #endif
